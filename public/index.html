@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PS 02 — Autonomous Emergency Response &amp; Supply Chain Swarm</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to main command dashboard</a>
+
+    <header class="command-header" role="banner">
+      <div class="header-brand">
+        <div class="brand-badge" aria-hidden="true">PS 02</div>
+        <div>
+          <h1>Autonomous Emergency Response &amp; Supply Chain Logistics Swarm</h1>
+          <p class="subtitle" id="sector-label">Sector 7 — Coastal River Basin • Multi-Agent Swarm Operations</p>
+        </div>
+      </div>
+
+      <div class="header-telemetry" aria-label="System telemetry status">
+        <div class="telemetry-pill" id="weather-pill" aria-live="polite">
+          <span class="pill-label">Weather (Open-Meteo)</span>
+          <span class="pill-value" id="weather-status">Loading live telemetry…</span>
+        </div>
+        <div class="telemetry-pill">
+          <span class="pill-label">AI Reasoning Engine</span>
+          <span class="pill-value" id="ai-mode-badge">Checking…</span>
+        </div>
+        <div class="telemetry-pill">
+          <span class="pill-label">Dispatch Cycles</span>
+          <span class="pill-value" id="cycle-count">0</span>
+        </div>
+      </div>
+    </header>
+
+    <nav class="control-bar" aria-label="Disaster scenario triggers and autonomous dispatch controls">
+      <div class="control-group" role="group" aria-label="Disaster scenario overrides">
+        <span class="group-title">Disaster Scenarios:</span>
+        <button
+          type="button"
+          class="btn btn-danger"
+          id="btn-flash-flood"
+          data-scenario="flash_flood"
+          aria-pressed="false"
+        >
+          Simulate Flash Flood
+        </button>
+        <button
+          type="button"
+          class="btn btn-warning"
+          id="btn-highway-block"
+          data-scenario="highway_blockage"
+          aria-pressed="false"
+        >
+          Block Highway Corridor
+        </button>
+        <button
+          type="button"
+          class="btn btn-warning"
+          id="btn-med-shortage"
+          data-scenario="medical_shortage"
+          aria-pressed="false"
+        >
+          Critical Medical Shortage
+        </button>
+        <button type="button" class="btn btn-secondary" id="btn-reset">
+          Reset Network
+        </button>
+      </div>
+
+      <div class="control-group dispatch-controls" role="group" aria-label="Swarm dispatch execution">
+        <label class="inline-field" for="focus-zone-select">
+          <span>Priority Zone</span>
+          <select id="focus-zone-select" name="focusZoneId">
+            <option value="">Auto (Highest Severity)</option>
+            <option value="ZONE-ALPHA">Alpha — Riverfront Ward</option>
+            <option value="ZONE-BRAVO">Bravo — East Industrial</option>
+            <option value="ZONE-CHARLIE">Charlie — Highland Shelter</option>
+            <option value="ZONE-DELTA">Delta — South Delta Clinic</option>
+          </select>
+        </label>
+
+        <label class="inline-field" for="priority-item-select">
+          <span>Priority Cargo</span>
+          <select id="priority-item-select" name="priorityItem">
+            <option value="">Balanced Mix</option>
+            <option value="medical_kits">Medical Kits</option>
+            <option value="potable_water">Potable Water</option>
+            <option value="food_rations">Food Rations</option>
+            <option value="generators">Generators</option>
+          </select>
+        </label>
+
+        <button type="button" class="btn btn-primary" id="btn-run-dispatch">
+          Run Autonomous Swarm Dispatch
+        </button>
+      </div>
+    </nav>
+
+    <div class="status-banner" id="status-banner" role="status" aria-live="polite">
+      System ready. Trigger a disaster scenario or run an autonomous swarm dispatch cycle.
+    </div>
+
+    <main id="main-content" class="dashboard-grid">
+      <!-- Panel 1: Interactive Route & Zone Status Grid -->
+      <section class="panel panel-network" aria-labelledby="network-heading">
+        <div class="panel-header">
+          <h2 id="network-heading">Interactive Route &amp; Zone Status Grid</h2>
+          <div class="legend" aria-label="Corridor status legend">
+            <span class="legend-item"><span class="dot dot-open" aria-hidden="true"></span>Open</span>
+            <span class="legend-item"><span class="dot dot-hazardous" aria-hidden="true"></span>Hazardous</span>
+            <span class="legend-item"><span class="dot dot-blocked" aria-hidden="true"></span>Blocked</span>
+          </div>
+        </div>
+
+        <div class="map-and-grid">
+          <div class="map-frame">
+            <svg
+              id="network-svg"
+              viewBox="0 0 100 100"
+              role="img"
+              aria-label="Regional emergency logistics network map showing warehouses, disaster zones, and road corridor statuses"
+            ></svg>
+          </div>
+
+          <div class="corridor-grid-wrap">
+            <h3 class="sub-heading">Corridor Controls (Click or press Enter to toggle blockage)</h3>
+            <div class="corridor-grid" id="corridor-grid" role="list"></div>
+          </div>
+        </div>
+
+        <div class="zone-cards" id="zone-cards" aria-label="Disaster zone demand summaries"></div>
+      </section>
+
+      <!-- Panel 2: Streaming Agent Handoff Reasoning Log -->
+      <section class="panel panel-logs" aria-labelledby="log-heading">
+        <div class="panel-header">
+          <h2 id="log-heading">Agent-to-Agent Handoff &amp; Reasoning Stream</h2>
+          <span class="badge badge-info" id="active-scenarios-badge">Nominal</span>
+        </div>
+
+        <div class="executive-box" id="executive-summary-box" aria-live="polite">
+          <strong>Latest Coordinator Decision:</strong>
+          <span id="executive-summary-text">Awaiting first autonomous dispatch cycle.</span>
+        </div>
+
+        <ol
+          id="agent-log-stream"
+          class="log-stream"
+          aria-live="polite"
+          aria-relevant="additions text"
+          aria-label="Real-time multi-agent handoff log"
+        ></ol>
+      </section>
+
+      <!-- Panel 3: Active Fleet & Confirmed Dispatch Orders -->
+      <section class="panel panel-fleet" aria-labelledby="fleet-heading">
+        <div class="panel-header">
+          <h2 id="fleet-heading">Active Relief Fleet &amp; Safe Routes</h2>
+        </div>
+
+        <div class="table-scroll">
+          <table class="data-table" aria-label="Relief fleet vehicle telemetry and safe route assignments">
+            <thead>
+              <tr>
+                <th scope="col">Unit</th>
+                <th scope="col">Position / GPS</th>
+                <th scope="col">Fuel</th>
+                <th scope="col">Payload Cap</th>
+                <th scope="col">Status</th>
+                <th scope="col">Assigned Route</th>
+              </tr>
+            </thead>
+            <tbody id="fleet-table-body"></tbody>
+          </table>
+        </div>
+
+        <h3 class="sub-heading">Confirmed Relief Dispatch Orders</h3>
+        <div id="orders-list" class="orders-list" aria-live="polite"></div>
+      </section>
+
+      <!-- Panel 4: Regional Warehouse Supply Inventory -->
+      <section class="panel panel-supply" aria-labelledby="supply-heading">
+        <div class="panel-header">
+          <h2 id="supply-heading">Regional Warehouse Inventories &amp; Demand</h2>
+        </div>
+
+        <div class="table-scroll">
+          <table class="data-table" aria-label="Regional warehouse supply inventory levels">
+            <thead>
+              <tr>
+                <th scope="col">Depot</th>
+                <th scope="col">Elevation</th>
+                <th scope="col">Medical Kits</th>
+                <th scope="col">Potable Water (L)</th>
+                <th scope="col">Food Rations</th>
+                <th scope="col">Generators</th>
+              </tr>
+            </thead>
+            <tbody id="warehouse-table-body"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>
